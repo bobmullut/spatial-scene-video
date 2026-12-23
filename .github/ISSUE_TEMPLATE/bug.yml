@@ -1,0 +1,21 @@
+name: Something does not work
+description: Report an error or a video that looks wrong
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: The full command and everything the terminal showed. For a video that looks wrong, describe where and when.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Your setup
+      description: Paste the output of this command.
+      value: |
+        ./spatial --version; sw_vers -productVersion; sysctl -n machdep.cpu.brand_string hw.memsize
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Photo
+      description: Its format and size. Only attach the photo if everyone may see it.

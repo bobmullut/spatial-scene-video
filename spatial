@@ -1,0 +1,20 @@
+#!/bin/bash
+# Runs src/spatial.py and builds the renderer if needed.
+set -euo pipefail
+source="${BASH_SOURCE[0]}"
+while [ -L "$source" ]; do
+  link="$(readlink "$source")"
+  case "$link" in /*) source="$link" ;; *) source="$(dirname "$source")/$link" ;; esac
+done
+root="$(cd "$(dirname "$source")" && pwd)"
+if [ ! -x "$root/.venv/bin/python" ]; then
+  echo "Run $root/setup.sh first." >&2
+  exit 1
+fi
+if [ ! -x "$root/build/spatial-render" ] || [ "$root/renderer/main.swift" -nt "$root/build/spatial-render" ]; then
+  echo "Building the renderer ..." >&2
+  mkdir -p "$root/build"
+  swiftc -O -suppress-warnings -target arm64-apple-macosx27.0 "$root/renderer/main.swift" -o "$root/build/spatial-render"
+fi
+# -E -s: ignore PYTHONPATH and packages in the home folder
+exec "$root/.venv/bin/python" -E -s "$root/src/spatial.py" "$@"

@@ -1,0 +1,9 @@
+# Direct dependencies, including those of the SHARP code.
+# To update: MACOSX_DEPLOYMENT_TARGET=27.0 uv pip compile requirements.in -o requirements.txt --upgrade --python-version 3.13 --python-platform aarch64-apple-darwin
+numpy
+pillow
+plyfile
+scipy
+timm
+torch
+torchvision

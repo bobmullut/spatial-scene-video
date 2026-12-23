@@ -1,0 +1,24 @@
+.venv/
+build/
+.cache/
+__pycache__/
+*.part*
+.DS_Store
+
+# photos and videos, so nobody commits their own by accident
+*.avif
+*.dng
+*.gif
+*.heic
+*.heif
+*.jpeg
+*.jpg
+*.mov
+*.mp4
+*.png
+*.tif
+*.tiff
+*.webp
+!docs/demo.webp
+!docs/horizontal.webp
+!docs/photo.jpg

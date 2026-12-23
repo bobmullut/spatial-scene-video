@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: xcode-27 # macOS 27 on Apple silicon
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install ffmpeg and the packages the tests need
+        # Not setup.sh, because the tests need neither the SHARP model nor PyTorch.
+        run: |
+          command -v ffmpeg || brew install ffmpeg
+          python3 -m venv .venv
+          .venv/bin/pip install $(grep -E '^(numpy|pillow)==' requirements.txt)
+      - name: Run the tests
+        run: .venv/bin/python -m unittest discover tests
